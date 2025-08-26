@@ -1376,9 +1376,6 @@ void OBSBasic::applicationShutdown() noexcept
 	if (updateCheckThread && updateCheckThread->isRunning())
 		updateCheckThread->wait();
 
-	if (patronJsonThread && patronJsonThread->isRunning())
-		patronJsonThread->wait();
-
 	delete screenshotData;
 	delete previewProjector;
 	delete studioProgramProjector;
@@ -1985,14 +1982,6 @@ void OBSBasic::UpdateTitleBar()
 OBSBasic *OBSBasic::Get()
 {
 	return reinterpret_cast<OBSBasic *>(App()->GetMainWindow());
-}
-
-void OBSBasic::UpdatePatronJson(const QString &text, const QString &error)
-{
-	if (!error.isEmpty())
-		return;
-
-	patronJson = QT_TO_UTF8(text);
 }
 
 void OBSBasic::SetDisplayAffinity(QWindow *window)
